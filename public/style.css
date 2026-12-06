@@ -1,0 +1,533 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --ivory: #F4EFE6;
+    --dark: #111310;
+    --champagne: #A99576;
+    --forest: #26372D;
+}
+
+body {
+    background-color: var(--dark);
+    color: var(--ivory);
+    font-family: 'Jost', sans-serif;
+    min-height: 100vh;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Homepage */
+
+.home-page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+
+    background-image:
+        linear-gradient(
+            180deg,
+            rgba(0, 0, 0, 0.45),
+            rgba(0, 0, 0, 0.20),
+            rgba(0, 0, 0, 0.65)
+        ),
+        url('/assets/restaurant.jpg');
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* Navigation */
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    padding: 30px 5%;
+}
+
+.logo {
+    font-family: 'Bodoni Moda', serif;
+    font-size: 25px;
+    font-weight: 500;
+    line-height: 1.2;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.logo span {
+    display: block;
+    font-family: 'Jost', sans-serif;
+    font-size: 10px;
+    margin-top: 5px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+.nav-links a {
+    font-size: 13px;
+    letter-spacing: 1px;
+    position: relative;
+    transition: color 0.3s;
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -7px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background-color: var(--ivory);
+    transition: width 0.3s;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+/* Hero */
+
+.hero {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 70px 5%;
+    animation: fadeIn 1.5s ease;
+}
+
+.subtitle {
+    font-size: 11px;
+    letter-spacing: 5px;
+    margin-bottom: 25px;
+    font-weight: 400;
+}
+
+.hero h1 {
+    font-family: 'Bodoni Moda', serif;
+    font-weight: 400;
+    font-size: clamp(65px, 9vw, 145px);
+    line-height: 1.05;
+    letter-spacing: -4px;
+    max-width: 1000px;
+    color: var(--ivory);
+}
+
+.tagline {
+    font-family: 'Bodoni Moda', serif;
+    font-style: italic;
+    font-size: 23px;
+    margin-top: 25px;
+}
+
+.menu-btn {
+    display: inline-block;
+    margin-top: 40px;
+    padding: 17px 32px;
+    background-color: var(--ivory);
+    color: var(--dark);
+    font-size: 12px;
+    letter-spacing: 2px;
+    transition: 0.4s;
+}
+
+.menu-btn:hover {
+    background-color: var(--forest);
+    color: var(--ivory);
+    transform: translateY(-3px);
+}
+
+/* Footer */
+
+.home-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    padding: 25px 5%;
+    border-top: 1px solid rgba(244, 239, 230, 0.2);
+}
+
+.footer-label {
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: var(--champagne);
+}
+
+.footer-info p {
+    font-size: 13px;
+    margin-top: 5px;
+    font-weight: 300;
+}
+
+.restaurant-status {
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.open {
+    color: #C0D5AC;
+}
+
+.closed {
+    color: #ECA1A1;
+}
+
+/* Animation */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Menu Pages */
+
+.menu-page {
+    background-color: var(--dark);
+}
+
+.menu-page .navbar {
+    border-bottom: 1px solid rgba(244, 239, 230, 0.12);
+}
+
+.menu-header {
+    text-align: center;
+    padding: 40px 20px;
+    animation: fadeIn 1s ease;
+}
+
+.menu-header h1 {
+    font-family: 'Bodoni Moda', serif;
+    font-size: clamp(50px, 6vw, 85px);
+    font-weight: 400;
+    text-transform: capitalize;
+    line-height: 1.1;
+}
+
+.menu-description {
+    font-family: 'Bodoni Moda', serif;
+    font-style: italic;
+    font-size: 21px;
+    margin-top: 20px;
+}
+
+.editorial-menu {
+    max-width: 1300px;
+    margin: auto;
+    padding: 0 5% 80px;
+}
+
+.section-heading {
+    font-family: 'Bodoni Moda', serif;
+    font-size: 45px;
+    font-weight: 400;
+    text-transform: capitalize;
+    border-bottom: 1px solid rgba(244, 239, 230, 0.2);
+    padding-bottom: 15px;
+    margin: 25px 0;
+}
+
+/* Full Menu - Split Screen */
+
+.dish {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 380px;
+    margin-bottom: 35px;
+    background-color: #191E19;
+    overflow: hidden;
+}
+
+.dish-image {
+    height: 400px;
+    overflow: hidden;
+}
+
+.dish-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.7s ease;
+}
+
+.dish:hover img {
+    transform: scale(1.05);
+}
+
+.dish-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 45px;
+}
+
+.dish:nth-of-type(even) .dish-image {
+    order: 2;
+}
+
+.dish-category {
+    color: var(--champagne);
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-bottom: 15px;
+}
+
+.dish-content h3,
+.gallery-content h2 {
+    font-family: 'Bodoni Moda', serif;
+    font-size: clamp(28px, 3vw, 45px);
+    font-weight: 400;
+    line-height: 1.2;
+}
+
+.dish-description {
+    color: #BDBDB3;
+    font-size: 15px;
+    line-height: 1.8;
+    margin: 20px 0;
+}
+
+.rating {
+    color: var(--champagne);
+    font-size: 14px;
+}
+
+.dish-price {
+    font-family: 'Bodoni Moda', serif;
+    font-size: 30px;
+    margin-top: 15px;
+}
+
+/* Category Pages */
+
+.category-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    max-width: 1400px;
+    margin: auto;
+    padding: 0 5%;
+}
+
+.gallery-dish {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    min-height: 550px;
+    overflow: hidden;
+    background-color: #191E19;
+}
+
+.gallery-dish img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.7s ease;
+}
+
+.gallery-dish:hover img {
+    transform: scale(1.05);
+}
+
+.gallery-dish::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        transparent 20%,
+        rgba(0, 0, 0, 0.45) 50%,
+        rgba(0, 0, 0, 0.90)
+    );
+}
+
+.gallery-content {
+    position: relative;
+    z-index: 1;
+    padding: 35px;
+}
+
+.gallery-content .dish-description {
+    color: var(--ivory);
+}
+
+.back-menu {
+    text-align: center;
+    padding: 50px 20px;
+}
+
+.back-menu a {
+    font-size: 13px;
+    letter-spacing: 2px;
+    border-bottom: 1px solid var(--champagne);
+    padding-bottom: 8px;
+}
+
+/* Desktop */
+
+@media (min-width: 901px) {
+
+    .navbar {
+        padding: 22px 5%;
+    }
+
+    .hero {
+        padding: 30px 5%;
+    }
+
+    .hero h1 {
+        font-size: clamp(65px, 7vw, 110px);
+        letter-spacing: -3px;
+    }
+
+    .subtitle {
+        margin-bottom: 15px;
+    }
+
+    .tagline {
+        margin-top: 15px;
+        font-size: 20px;
+    }
+
+    .menu-btn {
+        margin-top: 25px;
+    }
+
+    .home-footer {
+        padding: 18px 5%;
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        align-items: center;
+    }
+
+    .restaurant-status {
+        text-align: center;
+    }
+
+    .footer-info:last-child {
+        text-align: right;
+    }
+}
+
+/* Tablet */
+
+@media (max-width: 900px) {
+
+    .navbar {
+        flex-direction: column;
+        gap: 25px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+    }
+
+    .hero h1 {
+        font-size: 80px;
+        letter-spacing: -2px;
+    }
+
+    .home-footer {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+/* Responsive Menu */
+
+@media (max-width: 768px) {
+
+    .dish {
+        grid-template-columns: 1fr;
+    }
+
+    .dish:nth-of-type(even) .dish-image {
+        order: 0;
+    }
+
+    .dish-image {
+        height: 280px;
+    }
+
+    .dish-content {
+        padding: 30px;
+    }
+
+    .category-gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery-dish {
+        min-height: 500px;
+    }
+
+    .gallery-content {
+        padding: 25px;
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 480px) {
+
+    .hero h1 {
+        font-size: 58px;
+    }
+
+    .subtitle {
+        font-size: 9px;
+        letter-spacing: 3px;
+    }
+
+    .tagline {
+        font-size: 18px;
+    }
+
+    .nav-links a {
+        font-size: 11px;
+    }
+
+    .hero {
+        padding: 60px 20px;
+    }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}

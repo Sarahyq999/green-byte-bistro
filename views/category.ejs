@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/style.css">
+    <title><%= category %> | Green Byte Bistro</title>
+</head>
+
+<body class="menu-page category-page">
+
+    <%- include('./partials/nav') %>
+
+    <header class="menu-header">
+        <p class="subtitle">THE GREEN BYTE COLLECTION</p>
+        <h1><%= category %></h1>
+    </header>
+
+    <% const images = {
+        1: 'burger.jpg',
+        2: 'cheesecake.jpg',
+        3: 'rigatoni.jpg',
+        4: 'pumpkin.jpg',
+        5: 'fries.jpg'
+    }; %>
+
+    <main class="category-gallery">
+
+        <% menuItems.forEach(item => { %>
+
+            <article class="gallery-dish">
+
+                <img src="/assets/<%= images[item.id] %>"
+                     alt="<%= item.name %>">
+
+                <div class="gallery-content">
+
+                    <p class="dish-category">
+                        <%= item.category %>
+                    </p>
+
+                    <h2><%= item.name %></h2>
+
+                    <p class="dish-description">
+                        <%= item.details %>
+                    </p>
+
+                    <p class="rating">
+                        ★ <%= item.rating %>/5
+                    </p>
+
+                    <p class="dish-price">
+                        $<%= item.price.toFixed(2) %>
+                    </p>
+
+                </div>
+
+            </article>
+
+        <% }) %>
+
+    </main>
+
+    <div class="back-menu">
+        <a href="/menu">← Back to Full Menu</a>
+    </div>
+
+</body>
+</html>

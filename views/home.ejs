@@ -1,19 +1,54 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title><%= restaurant.name %></title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/style.css">
+    <title><%= restaurant.name %></title>
 </head>
-<body>
-    <h1><%= restaurant.name %></h1>
-    <p><%= restaurant.address %></p>
-    <p><%= restaurant.phone %></p>
-    <% if (restaurant.isOpen) { %>
-    <p>Yes we are open!</p>
-<% } else { %>
-    <p>Sorry, we are closed.</p>
-<% } %>
-</body> 
+
+<body class="home-page">
+
+    <%- include('./partials/nav') %>
+
+    <main class="hero">
+
+        <p class="subtitle">A DISTINCTIVE DINING EXPERIENCE</p>
+
+        <h1><%= restaurant.name %></h1>
+
+        <p class="tagline">
+            Where culinary artistry meets innovation.
+        </p>
+
+        <a href="/menu" class="menu-btn">
+            Discover Our Menu &nbsp; ↗
+        </a>
+
+    </main>
+
+    <footer class="home-footer">
+
+        <div class="footer-info">
+            <span class="footer-label">FIND US</span>
+            <p><%= restaurant.address %></p>
+        </div>
+
+        <div class="restaurant-status">
+            <% if (restaurant.isOpen) { %>
+                <p class="open">● Open for dining</p>
+            <% } else { %>
+                <p class="closed">● Currently closed</p>
+            <% } %>
+        </div>
+
+        <div class="footer-info">
+            <span class="footer-label">CONTACT</span>
+            <p><%= restaurant.phone %></p>
+        </div>
+
+    </footer>
+
+</body>
 </html>

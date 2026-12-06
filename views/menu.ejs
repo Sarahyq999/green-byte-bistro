@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/style.css">
+    <title>Our Menu | Green Byte Bistro</title>
+</head>
+
+<body class="menu-page">
+
+    <%- include('./partials/nav') %>
+
+    <header class="menu-header">
+        <p class="subtitle">THE ART OF DINING</p>
+        <h1>Our Menu</h1>
+        <p class="menu-description">
+            A celebration of flavor and creativity.
+        </p>
+    </header>
+
+    <% const images = {
+        1: 'burger.jpg',
+        2: 'cheesecake.jpg',
+        3: 'rigatoni.jpg',
+        4: 'pumpkin.jpg',
+        5: 'fries.jpg'
+    }; %>
+
+    <main class="editorial-menu">
+
+        <% ['mains', 'desserts', 'sides'].forEach(category => { %>
+
+            <h2 class="section-heading"><%= category %></h2>
+
+            <% menu.forEach(item => { %>
+
+                <% if (item.category === category) { %>
+
+                    <article class="dish">
+
+                        <div class="dish-image">
+                            <img src="/assets/<%= images[item.id] %>"
+                                 alt="<%= item.name %>">
+                        </div>
+
+                        <div class="dish-content">
+
+                            <span class="dish-category">
+                                <%= item.category %>
+                            </span>
+
+                            <h3><%= item.name %></h3>
+
+                            <p class="dish-description">
+                                <%= item.details %>
+                            </p>
+
+                            <p class="rating">
+                                ★ <%= item.rating %>/5
+                            </p>
+
+                            <p class="dish-price">
+                                $<%= item.price.toFixed(2) %>
+                            </p>
+
+                        </div>
+
+                    </article>
+
+                <% } %>
+
+            <% }) %>
+
+        <% }) %>
+
+    </main>
+
+</body>
+</html>

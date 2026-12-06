@@ -59,6 +59,23 @@ app.get('/', (req, res) => {
         restaurant: RESTAURANT
     });
 });
+app.get('/menu', (req, res) => {
+    res.render('menu.ejs', {
+        menu: RESTAURANT.menu
+    });
+});
+app.get('/menu/:category', (req, res) => {
+    const category = req.params.category;
+
+    const menuItems = RESTAURANT.menu.filter(item => 
+        item.category === category
+    );
+
+    res.render('category.ejs', {
+        category: category,
+        menuItems: menuItems
+    });
+});
 app.listen(3001, () => {
     console.log('Listening on port 3001');
 });
